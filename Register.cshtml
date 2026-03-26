@@ -1,0 +1,75 @@
+﻿@model WindsHotelManagement.Models.User
+
+@{
+    ViewBag.Title = "Register";
+}
+
+<div class="auth-container">
+    <div class="auth-panel">
+        <h2 class="panel-title text-center">Create Account</h2>
+        <p class="panel-subtitle text-center">Register to access the hotel management system.</p>
+
+        @using (Html.BeginForm())
+        {
+            <div class="form-group">
+                <label for="FirstName">First Name</label>
+                @Html.TextBoxFor(m => m.FirstName, new { @class = "form-control", id = "FirstName", placeholder = "Enter first name" })
+                @Html.ValidationMessageFor(m => m.FirstName, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                <label for="LastName">Last Name</label>
+                @Html.TextBoxFor(m => m.LastName, new { @class = "form-control", id = "LastName", placeholder = "Enter last name" })
+                @Html.ValidationMessageFor(m => m.LastName, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                <label for="Email">Email</label>
+                @Html.TextBoxFor(m => m.Email, new { @class = "form-control", id = "Email", placeholder = "Enter email address", type = "email" })
+                @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                <label for="Username">Username</label>
+                @Html.TextBoxFor(m => m.Username, new { @class = "form-control", id = "Username", placeholder = "Choose a username" })
+                @Html.ValidationMessageFor(m => m.Username, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                <label for="Password">Password</label>
+                @Html.PasswordFor(m => m.Password, new { @class = "form-control", id = "Password", placeholder = "Enter password" })
+                @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                <label for="ConfirmPassword">Confirm Password</label>
+                @Html.PasswordFor(m => m.ConfirmPassword, new { @class = "form-control", id = "ConfirmPassword", placeholder = "Confirm password" })
+                @Html.ValidationMessageFor(m => m.ConfirmPassword, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                <label for="Role">Role</label>
+                @Html.DropDownListFor(m => m.Role,
+                    new SelectList(new[]
+                    {
+                        "Guest",
+                        "Receptionist",
+                        "Housekeeping",
+                        "RestaurantStaff",
+                        "LaundryStaff",
+                        "Manager",
+                        "Admin"
+                    }),
+                    "Select Role",
+                    new { @class = "form-control", id = "Role" })
+                @Html.ValidationMessageFor(m => m.Role, "", new { @class = "text-danger" })
+            </div>
+
+            <input type="submit" value="Register" class="btn" />
+        }
+
+        <div class="auth-footer">
+            Already have an account? @Html.ActionLink("Login here", "Login", "Account")
+        </div>
+    </div>
+</div>
